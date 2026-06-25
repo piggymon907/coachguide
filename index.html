@@ -104,6 +104,18 @@
   .seglabel .note2{font-size:13.5px;color:var(--ink-soft);}
   .seg .chat{border-left:2px dashed var(--line);padding-left:16px;margin-left:4px;}
   @media (max-width:600px){.seg .chat{padding-left:10px;}}
+  /* techniques tab */
+  .techfam{margin:26px 0 6px;}
+  .techfam h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;color:var(--brand-deep);margin:0 0 12px;}
+  .techgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  @media (max-width:640px){.techgrid{grid-template-columns:1fr;}}
+  .techc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);}
+  .techc .nm{font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:5px;}
+  .techc .wh{font-size:14px;color:var(--ink);margin-bottom:9px;line-height:1.55;}
+  .techc .ex{font-size:13px;color:var(--ink-soft);background:#f4f8f5;border-radius:9px;padding:8px 11px;line-height:1.55;}
+  .techc .ex b{color:var(--brand-deep);}
+  /* mechanism cards */
+  .mtag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:12px;background:#eaf4ee;color:var(--brand-deep);border:1px solid var(--coach-edge);border-radius:7px;padding:3px 10px;margin-bottom:9px;}
   footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--ink-soft);font-size:14px;}
   @media (prefers-reduced-motion:no-preference){
     .fade{opacity:0;transform:translateY(8px);animation:fu .45s ease forwards;}
@@ -125,10 +137,12 @@
   <div class="tabs">
     <button class="tab active" id="tab-guide" onclick="showTab('guide')"></button>
     <button class="tab" id="tab-sample" onclick="showTab('sample')"></button>
+    <button class="tab" id="tab-tech" onclick="showTab('tech')"></button>
     <button class="tab" id="tab-qa" onclick="showTab('qa')"></button>
   </div>
   <div id="guide" class="panel active fade"></div>
   <div id="sample" class="panel fade"></div>
+  <div id="tech" class="panel fade"></div>
   <div id="qa" class="panel fade"></div>
   <footer id="foot"></footer>
 </div>
@@ -136,7 +150,8 @@
 <script>
 const T = {
  en: {
-  htmlLang:"en", navGuide:"Guide", navSample:"Sample", navQA:"Q & A",
+  htmlLang:"en", navGuide:"Guide", navSample:"Sample", navTech:"Techniques", navQA:"Q & A",
+  useLabel:"Use it:", egLabel:"e.g.",
   title:["A kinder way ","to ask"],
   tagline:"Turn a messy thought into a clear, strong prompt \u2014 and learn what you forgot to ask.",
   trBefore:"What you type", trAfter:"The prompt you get back",
@@ -189,6 +204,34 @@ const T = {
   fixTitle:"Don\u2019t like the reply? Just say so",
   fixSub:"You don\u2019t need a special command to change a reply. Plain words work \u2014 try any of these:",
   fixes:["Go deeper / give me more depth","Make it longer (or shorter)","That\u2019s too generic \u2014 be specific, use my real details","Try a different angle","Give me 2\u20133 options","I don\u2019t like this \u2014 what else?","Explain it simpler","That\u2019s not what I meant, because\u2026"],
+  mechTitle:"Bringing in a technique",
+  mechBody:"Beyond fixing your prompt, the coach keeps a small radar of thinking methods (see the Techniques tab). When one fits your situation, it offers it as a question — never forced. A technique helps in one of two ways:",
+  mechWays:[
+   {tag:"During the chat", desc:"The coach uses it live to shape your prompt — like asking you questions one at a time when you can’t say what you want.", ex:"You’re stuck → “want me to ask you a few questions to draw it out?”"},
+   {tag:"Inside the prompt", desc:"The coach suggests you add it to the prompt itself, so your later run comes out better.", ex:"“Want me to add ‘think step by step’ to your prompt?”"}
+  ],
+  tech:{
+   title:"The thinking tools",
+   intro:"A shelf of thinking and brainstorming methods the coach can bring in — browse for fun, or pull one out yourself. (All 35 live in the Technique Library file; these are the most interesting.)",
+   families:[
+    {name:"Make more ideas — when you’re stuck or your ideas feel stale", items:[
+     {n:"SCAMPER", what:"A checklist to remix an idea you already have: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse.", ex:"A dinner → (reverse) a sunrise breakfast; (combine) eat while showing everyone’s baby photos."},
+     {n:"Reverse brainstorm", what:"Ask how to make it FAIL, then flip every answer — people spot problems more easily than solutions.", ex:"“How to make the event flop?” → nobody comes, awkward silence → flip → send reminders, add an icebreaker."},
+     {n:"Random word", what:"Grab one unrelated word and force it onto your topic to break out of cliché.", ex:"“Umbrella” + party → hand everyone an umbrella as a signature board or photo prop."},
+     {n:"Analogy / transfer", what:"Ask how another field, nature, or a certain person would solve it — then borrow the move.", ex:"How does a concert build hype? Borrow it: a “graduation light-stick,” a memory video."},
+     {n:"How Might We", what:"Rewrite a complaint as a “How might we…?” question, which opens the door to solutions.", ex:"“Everyone’s too busy” → “How might we make preparing take almost no time?”"}
+    ]},
+    {name:"Think an idea through — when you already have one and want to test it", items:[
+     {n:"Socratic questioning", what:"Not answers, but a chain of open questions that draws out what you really think. The classic teaching method of the philosopher Socrates.", ex:"“I want a memorable event” → what does ‘memorable’ mean to you? lively, or a few people truly moved?"},
+     {n:"Five Whys", what:"Ask “why?” five times in a row to get past the surface to the real root. (From Toyota.)", ex:"Want an event → why? a keepsake → why? fear of losing touch → the real want: a reason to stay in contact."},
+     {n:"Laddering", what:"Go up to your values (“why does that matter?”) and down to concrete actions (“like what?”).", ex:"“Want a new job” → up: why? more freedom; down: freedom like what? remote work, own hours."},
+     {n:"Hidden assumptions", what:"Drag the unspoken premises in a statement into the open, and test if they’re even true.", ex:"“I must do a master’s to have a future” secretly assumes there’s only one path — is that true?"},
+     {n:"First principles", what:"Strip a thing to the basic facts that can’t be reduced, then rebuild — instead of copying what everyone assumes. (Linked to physics, and to how Elon Musk talks.)", ex:"“A wedding must be grand” → strip to “two people promise, witnessed by people they love” → grand isn’t required."},
+     {n:"Six thinking hats", what:"Look at one thing from six angles, one at a time: facts, feelings, risks, upside, creativity, process. (Edward de Bono.)", ex:"Facts: budget, headcount. Feelings: are people excited? Risk: will anyone come? … each hat catches what the others miss."}
+    ]}
+   ],
+   note:"Two motions, really: the first family opens things up (make more), the second narrows and tests (think it through)."
+  },
   howAskTitle:"How to ask well",
   howAskSub:"You don't need fancy English. These few habits do most of the work:",
   tips:[
@@ -279,41 +322,42 @@ ALWAYS: the thing you hand over is always a PROMPT to copy, never the finished d
  },
 
  zh: {
-  htmlLang:"zh", navGuide:"指南", navSample:"示例", navQA:"问答",
+  htmlLang:"zh", navGuide:"指南", navSample:"示例", navTech:"技巧", navQA:"问答",
+  useLabel:"什么时候用：", egLabel:"例如",
   title:["把话问清楚的","小帮手"],
-  tagline:"把乱乱的想法，变成一个清楚、有力的提示词——还能知道你忘了问什么。",
+  tagline:"把一团乱的想法，变成一句清楚、有力的提示词——顺便告诉你，你还漏问了什么。",
   trBefore:"你输入的", trAfter:"你拿回的提示词",
   trBeforeText:"我想给教授发邮件 想加入他的实验室 但我只上过他一门课 不想听起来很急切",
   trAfterText:"帮我给教授写一封简短、自信的邮件，申请加入他的研究实验室——谦逊但不卑微，最后提出一个小请求：一次简短的会面。",
   whatTitle:"这是什么？",
-  whatBody:"我们常常说不清自己到底想要什么——这很正常，不是缺点。COACH 会把你乱乱的消息，变成一个更清楚、更有力的提示词（你要交给 AI 的那段请求），解释为什么，并告诉你你忘了的东西——甚至是你根本不知道要问的东西。在你说\u201Cdo it\u201D之前，它不会真的去做这件事。你拿到一个更好的提示词，也慢慢学会怎么把话问得更好。",
+  whatBody:"我们常常一开始就说不清自己想要什么——这很正常，不是缺点。COACH 会接住你那条乱乱的消息，把它变成一句更清楚、更有力的提示词（也就是你要交给 AI 的那段请求），告诉你为什么这样更好，还会点出你漏掉的、甚至根本没想到要问的东西。在你说一声\u201Cdo it\u201D之前，它都不会真动手。你拿到的是一句更好的提示词，也在不知不觉中学会了怎么把话问清楚。",
   howTitle:"它是怎么运作的",
   how:[
-   {t:"你来写", d:"再乱也没关系。情绪、故事、还没想清楚的念头，都可以。"},
-   {t:"我改进你的提示词", d:"我找出你真正的目标，给你一个更有力的提示词，并指出你没想到要写的地方。"},
-   {t:"你来决定", d:"自己拿去用，或者说\u201Cdo it\u201D让我来运行。主动权在你手里。"}
+   {t:"你来写", d:"再乱都没关系——情绪、故事、还没理清的念头，统统可以。"},
+   {t:"我来打磨", d:"我帮你找出真正的目标，把它写成更有力的提示词，并点出你没想到要写进去的地方。"},
+   {t:"你来拍板", d:"提示词拿去自己用，或者说一声\u201Cdo it\u201D让我来跑。主动权一直在你手上。"}
   ],
   trigTitle:"你可以用的几个词",
   trigSub:"在消息的开头写上其中一个。每个词有不同的作用——下面是全部。",
   triggers:[
-   {w:"HELP", tfor:"当你忘了怎么用的时候。",
-    what:"简短提醒你每个词是做什么的——仅此而已。",
-    when:"任何时候你想不起来了。"},
-   {w:"COACH", tfor:"你最常用的词。",
-    steps:["说出你消息底下真正的目标","给你一个更清楚、更有力、可以直接复制的提示词","解释为什么更好，让你学到","告诉你忘了什么——以及你不知道要问的东西","问你一个问题，并建议一个技巧","停下——在你说\u201Cdo it\u201D之前，它不会去做任务"],
+   {w:"HELP", tfor:"忘了怎么用的时候。",
+    what:"简短提醒你每个词各自是干嘛的——就这些。",
+    when:"任何时候卡住了都行。"},
+   {w:"COACH", tfor:"你最常用的那个词。",
+    steps:["说出你这条消息底下真正想要的","给你一句更清楚、更有力、能直接复制的提示词","告诉你为什么这样更好，让你也学到","点出你漏掉的——还有你没想到要问的","反问你一个问题，必要时建议一个技巧","到此打住——你不说\u201Cdo it\u201D，它就不动手"],
     when:"大多数时候。"},
-   {w:"DO IT", tfor:"当你想真的把事做了的时候。",
-    what:"说 DO IT——或者直接\u201Cdo it\u201D\u201Cgo ahead\u201D——我就运行你的提示词，或直接做一个任务。",
-    when:"在 COACH 给了你提示词、你也满意之后。"},
+   {w:"DO IT", tfor:"想让它真的动手的时候。",
+    what:"说一声 DO IT——或者干脆\u201Cdo it\u201D\u201Cgo ahead\u201D——它就去跑你的提示词，或直接做一件事。",
+    when:"COACH 给了你提示词、你也满意之后。"},
    {w:"COACH plan", tfor:"你还不知道自己想要什么的时候。",
-    what:"我先不做任何东西——我一次问你一个问题，提出你没想到的点，和你一起把提示词搭起来。最后会给你一个可以复制的提示词。",
-    when:"你感到困惑，或者任务比较大。"},
-   {w:"PAUSE", tfor:"任务进行到一半的时候。",
-    what:"暂停，复述它理解的你的需求，并问一个最关键的问题。可以加一个小技巧，比如\u201CPAUSE，分步骤\u201D或\u201CPAUSE，反驳我的想法\u201D。",
-    when:"聊着聊着跑偏了，或你上一条消息没说清楚。"}
+    what:"它先什么都不做——一次问你一个问题，提出你没想到的点，陪你一起把提示词搭出来，最后交给你一句能复制的提示词。",
+    when:"感到困惑，或者任务比较大的时候。"},
+   {w:"PAUSE", tfor:"任务做到一半的时候。",
+    what:"它停下来，复述一下此刻它以为你想要的，再问一个最关键的问题。你还能加个小招式，比如\u201CPAUSE，分步骤\u201D或\u201CPAUSE，反驳我\u201D。",
+    when:"聊着聊着跑偏了，或你上一条没说清的时候。"}
   ],
   missTitle:"核心：一个更好的提示词 + 你忘了问的东西",
-  missBody:"COACH 不会替你做任务——它给你一个更有力的提示词（你要交给 AI 的请求），并告诉你一个好版本需要、而你不知道要问的东西。下面是一个很真实的例子：",
+  missBody:"COACH 不替你做任务——它给你一句更有力的提示词（你要交给 AI 的请求），并告诉你一个好版本该有、而你没想到要问的东西。下面是个很真实的例子：",
   exTrigger:"COACH",
   exYou:" 我想给教授发邮件想加入他的研究实验室 但我只上过他一门课 不确定他记不记得我 不想听起来很急切 但我真的很想进 不知道怎么写",
   exMe:[
@@ -332,6 +376,34 @@ ALWAYS: the thing you hand over is always a PROMPT to copy, never the finished d
   fixTitle:"不喜欢这个回答？直接说就行",
   fixSub:"你不需要特别的指令来改一个回答。用大白话就行——下面这些都可以：",
   fixes:["再深入一点／给我更多深度","写长一点（或短一点）","太笼统了——要具体，用我的真实信息","换个角度试试","给我 2\u20133 个选择","我不喜欢这个——还有别的吗？","讲得再简单一点","这不是我的意思，因为……"],
+  mechTitle:"适时引入一个技巧",
+  mechBody:"除了帮你改好提示词，教练心里还揣着一张“思考方法”的小雷达（见“技巧”页）。哪个方法刚好合用，它就用问句提议一下，绝不硬塞。一个技巧帮你的方式有两种：",
+  mechWays:[
+   {tag:"在对话里用", desc:"教练当场用它来帮你打磨提示词——比如你说不清想要什么时，一次问你一个问题。", ex:"你卡住了 →“要不要我问你几个问题，把它问出来？”"},
+   {tag:"写进提示词", desc:"教练建议你把它加进提示词本身，这样你之后真正运行时，结果会更好。", ex:"“要不要我在你的提示词里加上‘一步步想’？”"}
+  ],
+  tech:{
+   title:"思考工具箱",
+   intro:"一架可以随手翻的“思考与脑洞”方法库，教练会在合适时帮你用上，你也可以自己拿来用。（完整 35 个收在 Technique Library 文件里，这里挑的是最有意思的几个。）",
+   families:[
+    {name:"想出更多点子——卡住了，或点子太老套时", items:[
+     {n:"SCAMPER", what:"一份“翻新清单”，把已有的点子逐个角度改造：替换、合并、改造、改一改、换个用途、删掉、反过来。", ex:"一场聚餐 →（反过来）改成清晨看日出的早餐；（合并）边吃边放大家的童年照。"},
+     {n:"反向脑暴", what:"先问“怎样能彻底搞砸”，再把每个答案反过来——人找毛病往往比想办法更在行。", ex:"“怎样让活动最失败？”→ 没人来、冷场 → 反过来 → 提前发提醒、加个破冰环节。"},
+     {n:"随机词", what:"随手抓一个毫不相干的词，硬塞进题目里，逼出新角度、打破套路。", ex:"“雨伞”+ 聚会 → 每人发一把伞当签名板，或当拍照道具。"},
+     {n:"类比迁移", what:"问问别的行业、大自然、或某个人会怎么解决，再把那一招借过来。", ex:"演唱会怎么炒热气氛？借过来：搞个“毕业应援棒”、放一段回忆短片。"},
+     {n:"How Might We", what:"把一句抱怨改写成“我们可以怎样……”，一下就打开了找办法的空间。", ex:"“大家都太忙”→“我们可以怎样让准备几乎不花时间？”"}
+    ]},
+    {name:"把一个想法想透——已经有想法，想检验它时", items:[
+     {n:"苏格拉底式追问", what:"不直接给答案，而是用一串开放问题，把你心里真正的想法一点点问出来。源自哲学家苏格拉底的教学方式。", ex:"“我想办个难忘的活动”→ 对你来说“难忘”是什么样？是热闹，还是几个人真的被打动？"},
+     {n:"五个为什么", what:"连问五次“为什么”，穿过表面，挖到真正的根。（源自丰田。）", ex:"想办活动 → 为什么？想留个纪念 → 为什么？怕断联 → 真正想要的：一个继续联系的理由。"},
+     {n:"阶梯法", what:"往上问“为什么重要”，爬到你看重的价值；往下问“具体是什么”，落到能动手做的事。", ex:"“想换工作”→ 往上：为什么？想更自由；往下：自由具体指什么？远程、自己定时间。"},
+     {n:"挖隐藏假设", what:"把一句话里没说出口的默认前提揪到台面上，逐一看它成不成立。", ex:"“我必须读研才有出路”偷偷假设了“出路只有一条”——真的是这样吗？"},
+     {n:"第一性原理", what:"把事情拆到不能再拆的基本事实，再从头重建，而不是照搬大家的默认。（常和物理、马斯克的思路联系在一起。）", ex:"“婚礼必须办得隆重”→ 拆到“两个人公开承诺、被在乎的人见证”→ 隆重其实并非必需。"},
+     {n:"六顶思考帽", what:"轮流戴上六种视角看同一件事，一次一种：事实、情绪、风险、乐观、创意、流程。（爱德华·德博诺提出。）", ex:"事实帽：预算、人数。情绪帽：大家期待吗？风险帽：会不会没人来？……每顶帽子都看见别人漏掉的。"}
+    ]}
+   ],
+   note:"其实就两个动作：第一组把思路打开（想更多），第二组把想法收紧、检验（想透）。"
+  },
   howAskTitle:"怎样问得更好",
   howAskSub:"不需要华丽的英文。下面几个小习惯就能解决大部分问题：",
   tips:[
@@ -432,11 +504,12 @@ function renderGuide(d){
   const how = d.how.map(function(s,i){return '<div class="s3"><div class="n">'+(i+1)+'</div><p class="t">'+s.t+'</p><p class="d">'+s.d+'</p></div>';}).join("");
   const trigs = d.triggers.map(function(x){
     var body = x.steps ? '<div class="twhat"><ul>'+x.steps.map(function(s){return '<li>'+s+'</li>';}).join("")+'</ul></div>' : '<div class="twhat">'+x.what+'</div>';
-    return '<div class="trigc"><div class="head"><span class="key">'+x.w+'</span><span class="tfor">'+x.tfor+'</span></div>'+body+'<div class="twhen"><b>Use it:</b> '+x.when+'</div></div>';
+    return '<div class="trigc"><div class="head"><span class="key">'+x.w+'</span><span class="tfor">'+x.tfor+'</span></div>'+body+'<div class="twhen"><b>'+d.useLabel+'</b> '+x.when+'</div></div>';
   }).join("");
   const me = d.exMe.map(function(m){return '<div class="bub coach"><p class="who">'+d.coachWho+'</p>'+m+'</div>';}).join("");
   const asks = d.asks.map(function(a){return '<span class="chip">'+a+'</span>';}).join("");
   const fixes = d.fixes.map(function(a){return '<span class="chip">'+a+'</span>';}).join("");
+  const mech = d.mechWays.map(function(w){return '<div class="s3"><span class="mtag">'+w.tag+'</span><p class="d">'+w.desc+'</p><p class="d" style="margin-top:7px;font-style:italic;color:var(--ink-soft);">'+w.ex+'</p></div>';}).join("");
   const tips = d.tips.map(function(x,i){return '<div class="tip"><span class="n">'+(i+1)+'</span><span class="x"><b>'+x.t+'</b> '+x.d+'</span></div>';}).join("");
   const setup = d.setup.map(function(s,i){return '<div class="setrow"><span class="n">'+(i+1)+'</span><span class="x">'+s+'</span></div>';}).join("");
   function H(n,txt){return '<h2><span class="secnum">'+n+'</span>'+txt+'</h2>';}
@@ -447,10 +520,11 @@ function renderGuide(d){
     '<section>'+H("3",d.trigTitle)+'<p class="sub">'+d.trigSub+'</p><div class="trigs">'+trigs+'</div></section>'+
     '<section>'+H("4",d.missTitle)+'<p class="sub">'+d.missBody+'</p>'+
       '<div class="chat"><div class="bub you"><p class="who">'+d.youWho+'</p><code>'+d.exTrigger+'</code>'+d.exYou+'</div>'+me+'</div></section>'+
-    '<section>'+H("5",d.asksTitle)+'<p class="sub">'+d.asksSub+'</p><div class="chips">'+asks+'</div></section>'+
-    '<section>'+H("6",d.fixTitle)+'<p class="sub">'+d.fixSub+'</p><div class="chips">'+fixes+'</div></section>'+
-    '<section>'+H("7",d.howAskTitle)+'<p class="sub">'+d.howAskSub+'</p><div class="tips">'+tips+'</div></section>'+
-    '<section>'+H("8",d.setupTitle)+'<div class="setup">'+setup+'</div><div class="note">'+d.setupNote+'</div>'+
+    '<section>'+H("5",d.mechTitle)+'<p class="sub">'+d.mechBody+'</p><div class="steps3">'+mech+'</div></section>'+
+    '<section>'+H("6",d.asksTitle)+'<p class="sub">'+d.asksSub+'</p><div class="chips">'+asks+'</div></section>'+
+    '<section>'+H("7",d.fixTitle)+'<p class="sub">'+d.fixSub+'</p><div class="chips">'+fixes+'</div></section>'+
+    '<section>'+H("8",d.howAskTitle)+'<p class="sub">'+d.howAskSub+'</p><div class="tips">'+tips+'</div></section>'+
+    '<section>'+H("9",d.setupTitle)+'<div class="setup">'+setup+'</div><div class="note">'+d.setupNote+'</div>'+
       '<div class="instrhead"><span class="lbl">'+d.instrLabel+'</span><button class="copy" id="copyBtn">'+d.copyLabel+'</button></div>'+
       '<pre class="instr" id="instr">'+d.instruction.replace(/</g,"&lt;")+'</pre></section>';
 }
@@ -475,15 +549,28 @@ function renderQA(d){
   return '<h1 class="title disp" style="font-size:clamp(28px,5vw,42px);">'+d.qaTitle+'</h1>'+
     '<p class="intro-qa">'+d.qaIntro+'</p>'+items;
 }
+function renderTech(d){
+  const t=d.tech;
+  const fams=t.families.map(function(f){
+    var items=f.items.map(function(x){
+      return '<div class="techc"><div class="nm">'+x.n+'</div><div class="wh">'+x.what+'</div><div class="ex"><b>'+d.egLabel+'</b> '+x.ex+'</div></div>';
+    }).join("");
+    return '<div class="techfam"><h3>'+f.name+'</h3><div class="techgrid">'+items+'</div></div>';
+  }).join("");
+  return '<h1 class="title disp" style="font-size:clamp(28px,5vw,42px);">'+t.title+'</h1>'+
+    '<p class="intro-qa">'+t.intro+'</p>'+fams+'<div class="note" style="margin-top:18px;">'+t.note+'</div>';
+}
 function render(){
   const d=T[lang];
   document.documentElement.lang=d.htmlLang;
   document.body.className = lang==="zh" ? "zh" : "";
   document.getElementById("tab-guide").textContent=d.navGuide;
   document.getElementById("tab-sample").textContent=d.navSample;
+  document.getElementById("tab-tech").textContent=d.navTech;
   document.getElementById("tab-qa").textContent=d.navQA;
   document.getElementById("guide").innerHTML=renderGuide(d);
   document.getElementById("sample").innerHTML=renderSample(d);
+  document.getElementById("tech").innerHTML=renderTech(d);
   document.getElementById("qa").innerHTML=renderQA(d);
   document.getElementById("foot").textContent=d.footer;
   var cb=document.getElementById("copyBtn");
@@ -503,7 +590,7 @@ function setLang(l){
 }
 function showTab(tb){
   tab=tb;
-  ["guide","sample","qa"].forEach(function(name){
+  ["guide","sample","tech","qa"].forEach(function(name){
     document.getElementById(name).classList.toggle("active",tb===name);
     document.getElementById("tab-"+name).classList.toggle("active",tb===name);
   });
